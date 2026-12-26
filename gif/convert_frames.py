@@ -13,7 +13,7 @@ def toframes(images: list[str]) -> list[Image.Image]|None:
     l = []
     if not images == []:
         for frame in images:
-            i = Image.open(Path(__file__) / frame)
+            i = Image.open(frame)
             l.append(i)
 
         return l
