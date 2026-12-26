@@ -32,7 +32,7 @@ class GIF:
 
     def save(self, resize: bool = False):
         for f in self.frames:
-            if isinstance(f, Image.Image):
+            if not isinstance(f, Image.Image):
                 raise InvalidFrameType(
                     f"Frames are not valid type (expected Image).\nTIP: Use toframes() to turn file paths into PIL.Images"
                 )
@@ -43,7 +43,7 @@ class GIF:
             # Don't modify the user's frame list first.
             f = []
             fr = self.frames[0]
-            f.append(f)
+            f.append(fr)
             for frame in self.frames[1:]:
                 frame = frame.resize((fr.width, fr.height))
                 f.append(frame)
