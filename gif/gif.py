@@ -47,7 +47,7 @@ class GIF:
             for frame in self.frames[1:]:
                 frame = frame.resize((fr.width, fr.height))
                 f.append(frame)
-            # We check if the new list is empty, so we don't destroy the user's existing frames.
+            # We check if the new list is empty, so we don't destroy the user's existing frames. "WE DON'T BREAK USER FRAMES!" - Linus Torvalds.
 
             if f is not []:
                 self.frames = f
