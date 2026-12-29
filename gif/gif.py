@@ -62,3 +62,5 @@ class GIF:
                          loop=self.loop,
                          append_images=self.frames[1:],
                          save_all=True)
+
+        return self
